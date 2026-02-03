@@ -58,8 +58,7 @@ public class CatalogServiceHandler implements EventHandler {
 	@After(event = CqnService.EVENT_READ)
 	public void discountBooks(Stream<Books> books) {
 		books.filter(b -> b.getTitle() != null && b.getStock() != null)
-		.filter(b -> b.getStock() > 200)
-		.forEach(b -> b.setTitle(b.getTitle() + " (discounted)"));
+				.filter(b -> b.getStock() > 200)
+				.forEach(b -> b.setTitle(b.getTitle() + " (discounted)"));
 	}
-
 }
